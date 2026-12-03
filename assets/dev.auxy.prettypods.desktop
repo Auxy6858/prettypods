@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Prettypods
+Exec=prettypods
+Icon=dev.auxy.prettypods
+Type=Application
+Categories=Utility;
+StartupWMClass=dev.auxy.prettypods

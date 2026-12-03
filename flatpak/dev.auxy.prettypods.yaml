@@ -1,0 +1,41 @@
+app-id: dev.auxy.prettypods
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+
+command: prettypods
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --system-talk-name=org.bluez
+  - --allow=bluetooth
+  - --share=network
+  - --socket=session-bus
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/prettypods/cargo
+    CARGO_NET_OFFLINE: 'true'
+    RUSTUP_HOME: /usr/lib/sdk/rust-stable
+
+modules:
+  - name: prettypods
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - cargo build --release --frozen --offline --verbose
+      - install -Dm755 target/release/prettypods ${FLATPAK_DEST}/bin/prettypods
+      - install -Dm644 assets/icon.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/dev.auxy.prettypods.png
+      - install -Dm644 assets/dev.auxy.prettypods.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 flatpak/dev.auxy.prettypods.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+    sources:
+      - type: archive
+        path: ../dist/prettypods-vlocal-source.tar.gz
+

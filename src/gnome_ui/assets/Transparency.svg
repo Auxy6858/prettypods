@@ -1,0 +1,20 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3_39)">
+<path d="M725 928C763.108 928 794.963 896.368 783.06 860.167C779.913 850.594 776.096 841.17 771.621 831.946C756.846 801.494 735.19 773.824 707.889 750.516C680.589 727.209 648.179 708.72 612.509 696.106C576.839 683.492 538.609 677 500 677C461.391 677 423.161 683.492 387.491 696.106C351.821 708.72 319.411 727.209 292.111 750.516C264.81 773.824 243.154 801.494 228.379 831.946C223.904 841.17 220.087 850.594 216.94 860.167C205.037 896.368 236.892 928 275 928L500 928H725Z" fill="white"/>
+<circle cx="500" cy="420" r="186" fill="white"/>
+<circle cx="206" cy="420" r="40" fill="white"/>
+<circle cx="794" cy="420" r="40" fill="white"/>
+<circle cx="245.389" cy="567" r="40" fill="white"/>
+<circle cx="754.611" cy="273" r="40" fill="white"/>
+<circle cx="647" cy="165.389" r="40" fill="white"/>
+<circle cx="500" cy="126" r="40" fill="white"/>
+<circle cx="353" cy="165.389" r="40" fill="white"/>
+<circle cx="754.611" cy="567" r="40" fill="white"/>
+<circle cx="245.389" cy="273" r="40" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_3_39">
+<rect width="1000" height="1000" fill="white"/>
+</clipPath>
+</defs>
+</svg>
