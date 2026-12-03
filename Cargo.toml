@@ -21,7 +21,7 @@ aes = "0.9.0-rc.4"
 futures = "0.3.32"
 async-channel = "2.5.0"
 gettext-rs = { version = "0.7", features = ["gettext-system"] }
-gtk = { version = "0.9", package = "gtk4", features = ["gnome_47"] }
+gtk = { version = "0.9", package = "gtk4", features = ["gnome_46"] }
 resvg = { version = "0.50.0", default-features = false }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 plist = "1"
@@ -31,7 +31,7 @@ image-webp = "0.2"
 [dependencies.adw]
 package = "libadwaita"
 version = "0.7"
-features = ["v1_6"]
+features = ["v1_5"]
 
 [profile.dev.package.image-webp]
 opt-level = 3

@@ -14,21 +14,13 @@ prepare:
     tmpdir="$(mktemp -d)"
     echo "Building AppDir in: $tmpdir"
 
-    mkdir -p "$tmpdir/usr/bin"
-    mkdir -p "$tmpdir/usr/share/applications"
-    mkdir -p "$tmpdir/usr/share/icons/hicolor/256x256/apps"
-
+    mkdir -p "$tmpdir/usr/bin" dist
     cp target/release/{{APP_NAME}} "$tmpdir/usr/bin/"
-    cp assets/icon.png "$tmpdir/usr/share/icons/hicolor/256x256/apps/dev.auxy.prettypods.png"
-    cp {{DESKTOP_FILE}} "$tmpdir/{{APP_NAME}}.desktop"
+    ffmpeg -y -loglevel error -i "{{ICON_FILE}}" \
+        -vf "scale=256:256:flags=lanczos,format=rgba" \
+        -frames:v 1 \
+        dist/dev.auxy.prettypods.png
 
-    printf '%s\n' \
-        '#!/bin/bash' \
-        'HERE="$(dirname "$(readlink -f "$0")")"' \
-        'exec "$HERE/usr/bin/prettypods" "$@"' \
-        > "$tmpdir/AppRun"
-
-    chmod +x "$tmpdir/AppRun"
     echo "$tmpdir" > .appdir_path
 
 bundle:
@@ -36,11 +28,11 @@ bundle:
     set -euo pipefail
     tmpdir="$(cat .appdir_path)"
 
-    linuxdeploy \
+    NO_STRIP=true linuxdeploy \
         --appdir "$tmpdir" \
         --executable "$tmpdir/usr/bin/{{APP_NAME}}" \
-        --desktop-file "$tmpdir/{{APP_NAME}}.desktop" \
-        --icon-file "$tmpdir/usr/share/icons/hicolor/256x256/apps/dev.auxy.prettypods.png"
+        --desktop-file "{{DESKTOP_FILE}}" \
+        --icon-file dist/dev.auxy.prettypods.png
 
 build-appimage: build prepare bundle
     #!/usr/bin/env bash
@@ -48,7 +40,7 @@ build-appimage: build prepare bundle
     tmpdir="$(cat .appdir_path)"
     mkdir -p dist
     appimagetool "$tmpdir" "dist/Prettypods-x86_64.AppImage"
-    rm -rf "$tmpdir" .appdir_path
+    rm -rf "$tmpdir" .appdir_path dist/dev.auxy.prettypods.png
     echo "Done!"
 
 
