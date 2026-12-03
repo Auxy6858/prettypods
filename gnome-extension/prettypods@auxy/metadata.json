@@ -1,0 +1,13 @@
+{
+  "uuid": "prettypods@auxy",
+  "name": "Prettypods",
+  "description": "AirPods battery status and quick listening mode controls in the GNOME top bar. Requires the Prettypods desktop app running in the background.",
+  "shell-version": [
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version-name": "1.0"
+}
