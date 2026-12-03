@@ -20,10 +20,7 @@ const EXTENSION_FILES: &[(&str, &[u8])] = &[
         "stylesheet.css",
         include_bytes!("../../gnome-extension/prettypods@auxy/stylesheet.css"),
     ),
-    (
-        "LICENSE",
-        include_bytes!("../../gnome-extension/prettypods@auxy/LICENSE"),
-    ),
+    ("LICENSE", include_bytes!("../../LICENSE")),
     (
         "icons/Adaptive.svg",
         include_bytes!("../../gnome-extension/prettypods@auxy/icons/Adaptive.svg"),
